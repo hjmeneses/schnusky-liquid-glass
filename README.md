@@ -148,8 +148,23 @@ The root also has [`liquid-glass-lente.shader`](liquid-glass-lente.shader) (Span
 
 - Snell refraction (IOR 1.49, like acrylic) through the curved edge, using the actual local thickness. Thick glass can show a thin mirrored band at the rim, as real glass does when the background is past the edge's focal point; lower **Grosor del vidrio** (glass thickness) to avoid it.
 - Tint by absorption (Beer-Lambert): it filters light instead of painting over it, and gets stronger where light travels through more glass. Try **Cantidad de tinte** 0.3–0.5.
-- Fresnel reflection of the surrounding (blurred) scene at the edge, about 4% at the flat center.
-- Color dispersion about 3× stronger than real acrylic by default, so it's visible.
+- Fresnel reflection of the surrounding (blurred) scene at the edge, about 4% at the flat center. **Intensidad del reflejo** (reflection strength) scales that reflection and the light's highlight.
+- Color dispersion: each color uses a slightly different index. The default is about 3× stronger than real acrylic, so it's visible.
+
+Its controls are in Spanish; this is what each one does:
+
+| Parameter (Spanish label) | Effect |
+|---|---|
+| Centro X/Y, Ancho, Alto (%) | Position and size of the panel, as a percentage of the canvas |
+| Radio de esquinas (px) | Rounding of the corners seen from above |
+| Ancho del bisel (px) | Width of the rounded edge |
+| Grosor del vidrio (px) | Distance from the top face to the image: more thickness, more refraction |
+| Desenfoque (px) | Frosting of the glass; it is lower at the edge so the refraction shows |
+| Ángulo de la luz | Where the light of the specular highlight comes from |
+| Ondulación animada | Moves the surface (refraction and reflections together) |
+| Sombra | Size and opacity of the drop shadow |
+
+Sizes in px are absolute: on a 4K canvas, raise them.
 
 ### Install
 
