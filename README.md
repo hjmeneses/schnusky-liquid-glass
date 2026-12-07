@@ -1,4 +1,4 @@
-# obs-liquid-glass
+# Schnusky Liquid Glass for OBS
 
 Shaders para **OBS Studio** que imitan el efecto de vidrio líquido ("Liquid Glass") de iOS: desenfoque, refracción en el bisel, dispersión de color, tinte, brillo de borde y sombra.
 
