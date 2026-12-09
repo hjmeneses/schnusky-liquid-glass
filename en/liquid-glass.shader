@@ -296,6 +296,7 @@ float4 mainImage(VertData v_in) : TARGET
     // index 1.5. The slope gives the incidence angle; the deviation is tan(incidence - refraction),
     // normalized by its maximum at the rim, sqrt(5)/2. Compared to the circular one it pulls less at
     // mid-slope and more in the last pixels. Between 1 and 2 both are blended.
+    // Technique: kube.io, "Liquid Glass in the Browser", https://kube.io/blog/liquid-glass-css-svg
     float e4 = edge * edge * edge * edge;
     float slope = 2.5 * edge * edge * edge / pow(max(1.0 - e4, 0.000001), 0.75);
     float th_in = atan(slope);

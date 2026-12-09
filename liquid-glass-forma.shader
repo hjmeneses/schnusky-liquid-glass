@@ -396,6 +396,7 @@ float4 mainImage(VertData v_in) : TARGET
     // índice 1.5. La pendiente da el ángulo de entrada; el desvío es tan(entrada - salida), normalizado
     // por su máximo en la orilla, sqrt(5)/2. Comparado con el circular, jala menos a media pendiente y
     // más en los últimos píxeles. Entre 1 y 2 se mezclan los dos.
+    // Técnica: kube.io, "Liquid Glass in the Browser", https://kube.io/blog/liquid-glass-css-svg
     float e4 = edge * edge * edge * edge;
     float slope = 2.5 * edge * edge * edge / pow(max(1.0 - e4, 0.000001), 0.75);
     float th_in = atan(slope);
