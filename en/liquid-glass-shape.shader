@@ -155,9 +155,9 @@ uniform float frost_amount<
 // The circular profile packs almost all the displacement into the last pixels of the rim, so
 // the background gets "squeezed and wrapped" along the edge and the glass looks thick, not flat.
 uniform float bezel_profile<
-    string label = "Bezel profile (0 soft, 1 iOS convex)";
+    string label = "Bezel profile (0 soft, 1 iOS convex, 2 squircle with Snell)";
     string widget_type = "slider";
-    float minimum = 0.0; float maximum = 1.0; float step = 0.01;
+    float minimum = 0.0; float maximum = 2.0; float step = 0.01;
 > = 0.0;
 
 // How much the tint fades toward the rim (0 = even tint; 1 = no tint at the edge).
@@ -392,7 +392,17 @@ float4 mainImage(VertData v_in) : TARGET
     // Circular profile: 1 - sqrt(1 - edge²) is the "height" of a quarter circle; its slope
     // shoots up at the rim, which is where iOS squeezes the background.
     float lens_circ = 1.0 - sqrt(saturate(1.0 - edge * edge));
-    float lens = lerp(edge * edge, lens_circ, bezel_profile);
+    // Squircle profile with Snell (2): the rim is h(t) = (1 - (1 - t)^4)^(1/4) and light enters with
+    // index 1.5. The slope gives the incidence angle; the deviation is tan(incidence - refraction),
+    // normalized by its maximum at the rim, sqrt(5)/2. Compared to the circular one it pulls less at
+    // mid-slope and more in the last pixels. Between 1 and 2 both are blended.
+    float e4 = edge * edge * edge * edge;
+    float slope = 2.5 * edge * edge * edge / pow(max(1.0 - e4, 0.000001), 0.75);
+    float th_in = atan(slope);
+    float th_out = asin(saturate(slope / sqrt(1.0 + slope * slope)) / 1.5);
+    float lens_snell = tan(th_in - th_out) / 1.118034;
+    float lens = (bezel_profile <= 1.0) ? lerp(edge * edge, lens_circ, bezel_profile)
+                                        : lerp(lens_circ, lens_snell, saturate(bezel_profile - 1.0));
 
     // Optional liquid wave on the glass and the normal
     float2 pos = uv * uv_size;

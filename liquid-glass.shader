@@ -168,9 +168,9 @@ uniform float frost_amount<
 // El circular concentra casi todo el desplazamiento en los últimos píxeles de la orilla, así el
 // fondo se "comprime y envuelve" junto al borde y el vidrio se ve grueso en vez de plano.
 uniform float bezel_profile<
-    string label = "Perfil del bisel (0 suave, 1 convexo iOS)";
+    string label = "Perfil del bisel (0 suave, 1 convexo iOS, 2 squircle con Snell)";
     string widget_type = "slider";
-    float minimum = 0.0; float maximum = 1.0; float step = 0.01;
+    float minimum = 0.0; float maximum = 2.0; float step = 0.01;
 > = 0.0;
 
 // Cuánto se desvanece el tinte hacia la orilla (0 = tinte parejo; 1 = sin tinte en el borde).
@@ -292,7 +292,17 @@ float4 mainImage(VertData v_in) : TARGET
     // Perfil circular: 1 - sqrt(1 - edge²) es la "altura" de un cuarto de círculo; su pendiente
     // se dispara en la orilla, que es donde iOS comprime el fondo.
     float lens_circ = 1.0 - sqrt(saturate(1.0 - edge * edge));
-    float lens = lerp(edge * edge, lens_circ, bezel_profile);
+    // Perfil squircle con Snell (2): el canto es h(t) = (1 - (1 - t)^4)^(1/4) y la luz entra con
+    // índice 1.5. La pendiente da el ángulo de entrada; el desvío es tan(entrada - salida), normalizado
+    // por su máximo en la orilla, sqrt(5)/2. Comparado con el circular, jala menos a media pendiente y
+    // más en los últimos píxeles. Entre 1 y 2 se mezclan los dos.
+    float e4 = edge * edge * edge * edge;
+    float slope = 2.5 * edge * edge * edge / pow(max(1.0 - e4, 0.000001), 0.75);
+    float th_in = atan(slope);
+    float th_out = asin(saturate(slope / sqrt(1.0 + slope * slope)) / 1.5);
+    float lens_snell = tan(th_in - th_out) / 1.118034;
+    float lens = (bezel_profile <= 1.0) ? lerp(edge * edge, lens_circ, bezel_profile)
+                                        : lerp(lens_circ, lens_snell, saturate(bezel_profile - 1.0));
 
     // Ondulación líquida opcional en el vidrio y la normal
     float2 wave_offset_px = float2(0.0, 0.0);

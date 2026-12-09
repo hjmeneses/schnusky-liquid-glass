@@ -80,7 +80,7 @@ Para `liquid-glass.shader` y `liquid-glass-forma.shader`:
 | Sombra | Opacidad y tamaño de la sombra proyectada |
 | Ondulación líquida / Velocidad | Deformación orgánica animada en el vidrio y sus reflejos |
 | Grano de escarcha (Frost) | Textura esmerilada sutil y dispersión aleatoria del desenfoque |
-| Perfil del bisel | 0 = curva suave; 1 = convexo tipo iOS, comprime el fondo junto a la orilla |
+| Perfil del bisel | 0 = curva suave; 1 = convexo tipo iOS, comprime el fondo junto a la orilla; 2 = canto squircle con ley de Snell (n = 1.5), como el vidrio de macOS 26: casi no deforma a media pendiente y jala fuerte en los últimos píxeles. Entre 1 y 2 se mezclan |
 | Tinte en el bisel | 1 = el tinte se desvanece en el borde (clave para vidrio oscuro) |
 | Luz del lado opuesto | Brillo en el lado del borde contrario a la luz |
 | Forma de esquina | 2 = esquina circular; 4–6 = squircle (esquina continua estilo iOS). Solo en `liquid-glass.shader` |
@@ -196,7 +196,7 @@ Sizes in px are absolute: on a 4K canvas, raise them.
 | Shadow | Drop shadow opacity and size |
 | Liquid wave / Wave speed | Animated organic distortion of the glass and its reflections |
 | Frost grain | Subtle frosted texture and randomized blur scattering |
-| Bezel profile | 0 = soft curve; 1 = iOS-like convex, squeezes the background at the rim |
+| Bezel profile | 0 = soft curve; 1 = iOS-like convex, squeezes the background at the rim; 2 = squircle rim with Snell's law (n = 1.5), like macOS 26 glass: barely bends at mid-slope and pulls hard in the last pixels. Values between 1 and 2 blend both |
 | Bezel tint | 1 = tint fades out at the edge (key for dark glass) |
 | Back light | Highlight on the rim side facing away from the light |
 | Corner shape | 2 = circular corner; 4–6 = squircle (iOS-style continuous corner). `liquid-glass.shader` only |
